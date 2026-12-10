@@ -1,0 +1,54 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+
+metadata:
+  name: nginx-demo
+  namespace: demo
+
+spec:
+
+  replicas: 3
+
+  selector:
+    matchLabels:
+      app: nginx-demo
+
+  template:
+
+    metadata:
+      labels:
+        app: nginx-demo
+
+    spec:
+
+      containers:
+
+      - name: nginx
+
+        image: ghcr.io/CarlosAlejo/nginx-demo:v1
+
+        ports:
+        - containerPort: 80
+
+  strategy:
+
+    canary:
+
+      steps:
+
+      - setWeight: 10
+
+      - pause:
+          duration: 30s
+
+      - setWeight: 25
+
+      - pause:
+          duration: 30s
+
+      - setWeight: 50
+
+      - pause:
+          duration: 30s
+
+      - setWeight: 100

@@ -1,0 +1,25 @@
+apiVersion: pipecd.dev/v1beta1
+
+kind: KubernetesApp
+
+spec:
+
+  name: nginx-demo
+
+  labels:
+
+    env: dev
+
+  input:
+
+    manifests:
+
+      - namespace.yaml
+
+      - service.yaml
+
+      - rollout.yaml
+
+      - analysis-template.yaml
+
+      - ingress.yaml

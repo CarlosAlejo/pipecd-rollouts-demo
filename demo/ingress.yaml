@@ -1,0 +1,22 @@
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: canary-demo
+  namespace: canary-demo
+
+spec:
+  ingressClassName: traefik
+
+  rules:
+    - host: canary-demo.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: canary-demo
+                port:
+                  number: 80

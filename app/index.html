@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canary Demo - DevOps</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            padding: 40px;
+            background: #1e293b;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px #0005;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .version {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4ade80;
+            margin: 25px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #166534;
+            border-radius: 20px;
+        }
+
+        .info {
+            margin-top: 30px;
+            color: #cbd5e1;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Canary Demo</h1>
+
+        <p>Laboratorio de despliegues progresivos</p>
+
+        <div class="version">VERSION_PLACEHOLDER</div>
+
+        <span class="status">Application Healthy</span>
+
+        <div class="info">
+            <p>Platform: Kubernetes</p>
+            <p>Deployment: Argo Rollouts</p>
+            <p>CD: PipeCD</p>
+            <p>Monitoring: Grafana + Loki</p>
+            <p>Strategy: Canary Deployment</p>
+        </div>
+    </main>
+</body>
+</html>
